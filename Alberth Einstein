@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrónica General Albert Einstein - Quinindé</title>
+
+<!-- Meta tags para vista prevía en WhatsApp/Facebook -->
+<meta property="og:title" content="Electrónica General Albert Einstein">
+<meta property="og:description" content="Servicio Técnico en Línea Blanca • Especialistas en Tarjetas Electrónicas • Quinindé, Esmeraldas">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3659/3659898.png">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', sans-serif; background: #f8f9fa; color: #202124; line-height: 1.6; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 40px 20px;
+    border-bottom: 4px solid #1A73E8;
+    text-align: center;
+    color: white;
+  }
+  .brand-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #1A73E8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    font-size: 35px;
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+  }
+  .brand-title { font-family: 'Google Sans', sans-serif; font-size: 28px; font-weight: 700; }
+  .brand-title span { color: #4285F4; }
+  .brand-subtitle { font-size: 14px; color: #9aa0a6; margin: 10px 0 20px; }
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #e8eaed;
+    margin-bottom: 15px;
+  }
+
+  /* BOTÓN WHATSAPP */
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    margin: 5px;
+  }
+  .contact-btn:hover {
+    background: #128C7E;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  }
+  .contact-btn.secondary {
+    background: #1A73E8;
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+  }
+  .contact-btn.secondary:hover {
+    background: #1557B0;
+    box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+  }
+
+  /* CONTENIDO PRINCIPAL */
+  .content { padding: 30px 20px; max-width: 1000px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Google Sans', sans-serif;
+    margin: 30px 0 20px;
+    font-size: 24px;
+    color: #1a1a2e;
+    border-left: 4px solid #1A73E8;
+    padding-left: 15px;
+    font-weight: 600;
+  }
+
+  /* SERVICIOS - GRID DINÁMICO */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
+  .service-card {
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover, .service-card.active {
+    border-color: #1A73E8;
+    background: #EAF3FE;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(26, 115, 232, 0.2);
+  }
+  .service-card.active::after {
+    content: "✓";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #1A73E8;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .service-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover .service-icon {
+    transform: scale(1.1);
+  }
+  .service-name {
+    font-weight: 600;
+    color: #3c4043;
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+  .service-desc {
+    font-size: 12px;
+    color: #5f6368;
+  }
+
+  /* PANEL DE INFORMACIÓN DINÁMICO */
+  .info-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 25px;
+    border: 2px solid #1A73E8;
+    box-shadow: 0 8px 30px rgba(26, 115, 232, 0.15);
+    display: none;
+    animation: slideDown 0.4s ease-out;
+  }
+  .info-panel.active {
+    display: block;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .info-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #EAF3FE;
+  }
+  .info-icon {
+    font-size: 45px;
+    background: #EAF3FE;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .info-title {
+    flex: 1;
+  }
+  .info-title h3 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+  }
+  .info-title .price-tag {
+    display: inline-block;
+    background: #E8F5E9;
+    color: #2E7D32;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* LISTA DE FALLAS */
+  .issues-section {
+    margin-bottom: 20px;
+  }
+  .issues-title {
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .issues-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px;
+  }
+  .issue-item {
+    background: #FFF3E0;
+    border-left: 3px solid #FF9800;
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #5f6368;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .issue-item::before {
+    content: "⚠️";
+    font-size: 12px;
+  }
+
+  /* TABLA DE PRECIOS */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .price-table th {
+    background: #1A73E8;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .price-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+  }
+  .price-table tr:nth-child(even) {
+    background: #f8f9fa;
+  }
+  .price-table tr:hover {
+    background: #EAF3FE;
+  }
+  .price-amount {
+    color: #1A73E8;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .price-note {
+    font-size: 11px;
+    color: #5f6368;
+    font-style: italic;
+  }
+
+  /* BOTÓN CERRAR */
+  .close-btn {
+    background: #f1f3f4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #5f6368;
+    transition: all 0.3s;
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .close-btn:hover {
+    background: #e8eaed;
+    color: #3c4043;
+  }
+
+  /* MAPA */
+  .map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+    height: 350px;
+    background: #eee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 20px;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* INFORMACIÓN DE CONTACTO */
+  .contact-info {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 25px;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .contact-block h3 {
+    color: #1a1a2e;
+    margin-bottom: 15px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 16px;
+  }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: #5f6368;
+    font-size: 14px;
+  }
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .hours-grid div {
+    background: #f8f9fa;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .day { font-weight: 600; color: #1a1a2e; }
+  .time { color: #5f6368; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #70757a;
+    font-size: 13px;
+    background: #f1f3f4;
+    margin-top: 40px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .brand-title { font-size: 22px; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-panel { padding: 15px; }
+    .issues-list { grid-template-columns: 1fr; }
+    .contact-info { grid-template-columns: 1fr; }
+    .map-container { height: 250px; }
+    .price-table { font-size: 12px; }
+    .price-table th, .price-table td { padding: 8px; }
+  }
+
+  /* ANIMACIONES */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .service-card, .contact-info, .map-container {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand-icon">⚡</div>
+  <h1 class="brand-title">Electrónica General <span>Albert Einstein</span></h1>
+  <div class="location-badge">
+    📍 Quinindé, Esmeraldas - Ecuador
+  </div>
+  <p class="brand-subtitle">Servicio Técnico Especializado en Línea Blanca • Tarjetas Electrónicas</p>
+
+  <div style="margin-top: 20px;">
+    <a href="https://wa.me/593980862029?text=Hola,%20me%20interesa%20su%20servicio%20técnico%20en%20Quinindé" class="contact-btn" target="_blank">
+      💬 Consultar por WhatsApp
+    </a>
+    <a href="tel:+593980862029" class="contact-btn secondary">
+      📞 Llamar Ahora
+    </a>
+  </div>
+</header>
+
+<main class="content">
+
+  <h2 class="section-title">Nuestros Servicios - Haz clic para ver precios y fallas</h2>
+
+  <div class="service-grid" id="serviceGrid">
+    <!-- Los servicios se generan dinámicamente con JavaScript -->
+  </div>
+
+  <!-- Panel de información dinámico -->
+  <div class="info-panel" id="infoPanel">
+    <div class="info-header">
+      <div class="info-icon" id="panelIcon">🔧</div>
+      <div class="info-title">
+        <h3 id="panelTitle">Selecciona un servicio</h3>
+        <span class="price-tag" id="panelPrice">Desde $20</span>
+      </div>
+    </div>
+
+    <div class="issues-section">
+      <div class="issues-title">🔍 Fallas comunes que reparamos:</div>
+      <div class="issues-list" id="issuesList">
+        <!-- Fallas se cargan dinámicamente -->
+      </div>
+    </div>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Precio Aproximado</th>
+          <th>Tiempo</th>
+        </tr>
+      </thead>
+      <tbody id="priceTableBody">
+        <!-- Precios se cargan dinámicamente -->
+      </tbody>
+    </table>
+
+    <p class="price-note">* Los precios son referenciales y pueden variar según la complejidad del daño.</p>
+
+    <button class="close-btn" onclick="closePanel()">
+      ✕ Cerrar detalles
+    </button>
+  </div>
+
+  <h2 class="section-title">📍 Nuestra Ubicación - Quinindé, Esmeraldas</h2>
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8888!2d-79.4667!3d0.3333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMjAnMDAuMCJOIDc5wrAyOCcwMC4wIlc!5e0!3m2!1ses!2sec!4v1234567890" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="contact-info">
+    <div class="contact-block">
+      <h3>📞 Contacto Directo</h3>
+      <div class="contact-detail">
+        <span>📱</span>
+        <strong>WhatsApp:</strong> +593 98 086 2029
+      </div>
+      <div class="contact-detail">
+        <span>📍</span>
+        <strong>Dirección:</strong> Quinindé, Esmeraldas
+      </div>
+      <div class="contact-detail">
+        <span>⚡</span>
+        <strong>Especialidad:</strong> Línea Blanca y Electrónica
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <h3>🕐 Horario de Atención</h3>
+      <div class="hours-grid">
+        <div><span class="day">Lunes - Viernes:</span></div>
+        <div><span class="time">08:00 - 18:00</span></div>
+        <div><span class="day">Sábados:</span></div>
+        <div><span class="time">08:00 - 14:00</span></div>
+        <div><span class="day">Domingos:</span></div>
+        <div><span class="time">Cerrado</span></div>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <h3>🚚 Servicios</h3>
+      <div class="contact-detail">
+        <span>✓</span> Diagnóstico
+      </div>
+      <div class="contact-detail">
+        <span>✓</span> Repuestos originales
+      </div>
+      <div class="contact-detail">
+        <span>✓</span> Servicio a domicilio
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2024 Electrónica General Albert Einstein - Todos los derechos reservados.</p>
+  <p style="margin-top: 10px; font-size: 12px;">⚡ Servicio técnico especializado en Quinindé, Esmeraldas</p>
+</footer>
+
+<script>
+// Base de datos de servicios con precios y fallas
+const serviciosDB = {
+  lavadoras: {
+    icon: "🧺",
+    name: "Lavadoras",
+    desc: "Todas las marcas",
+    basePrice: "$25 - $80",
+    fallas: [
+      "No enciende o no responde",
+      "No centrifuga correctamente",
+      "Fuga de agua por sellos",
+      "Ruido excesivo al lavar",
+      "No drena el agua",
+      "Error en tarjeta electrónica",
+      "Puerta no cierra bien",
+      "Vibración excesiva"
+    ],
+    precios: [
+      { servicio: "Diagnóstico general", precio: "Gratis", tiempo: "30 min" },
+      { servicio: "Cambio de bomba de agua", precio: "$25 - $35", tiempo: "1-2 hrs" },
+      { servicio: "Reparación tarjeta electrónica", precio: "$40 - $80", tiempo: "2-4 hrs" },
+      { servicio: "Cambio de sello o buje", precio: "$30 - $50", tiempo: "1-2 hrs" },
+      { servicio: "Mantenimiento completo", precio: "$35 - $45", tiempo: "2 hrs" }
+    ]
+  },
+  refrigeracion: {
+    icon: "❄️",
+    name: "Refrigeración",
+    desc: "Neveras y congeladores",
+    basePrice: "$30 - $120",
+    fallas: [
+      "No enfría suficiente",
+      "Hielo excesivo en congelador",
+      "Fuga de gas refrigerante",
+      "Compresor no arranca",
+      "Ruido extraño del motor",
+      "Puerta no sella bien",
+      "Descongelación automática falla",
+      "Luz interna no funciona"
+    ],
+    precios: [
+      { servicio: "Recarga de gas refrigerante", precio: "$40 - $60", tiempo: "2-3 hrs" },
+      { servicio: "Cambio de termostato", precio: "$30 - $45", tiempo: "1-2 hrs" },
+      { servicio: "Reparación compresor", precio: "$80 - $120", tiempo: "3-4 hrs" },
+      { servicio: "Cambio de resistencia", precio: "$35 - $50", tiempo: "2 hrs" },
+      { servicio: "Mantenimiento preventivo", precio: "$30 - $40", tiempo: "1.5 hrs" }
+    ]
+  },
+  televisiones: {
+    icon: "📺",
+    name: "Televisores",
+    desc: "LED, LCD, Smart TV",
+    basePrice: "$20 - $100",
+    fallas: [
+      "No enciende (standby only)",
+      "Imagen sin sonido o viceversa",
+      "Líneas verticales/horizontales",
+      "Puntos negros o manchas",
+      "WiFi no conecta",
+      "Puertos HDMI dañados",
+      "Retroiluminación LED falla",
+      "Sistema operativo lento"
+    ],
+    precios: [
+      { servicio: "Diagnóstico tarjeta main", precio: "$15 - $25", tiempo: "1 hr" },
+      { servicio: "Reparación fuente poder", precio: "$30 - $50", tiempo: "2 hrs" },
+      { servicio: "Cambio tiras LED", precio: "$40 - $70", tiempo: "2-3 hrs" },
+      { servicio: "Reparación tarjeta T-Con", precio: "$35 - $60", tiempo: "2 hrs" },
+      { servicio: "Actualización software", precio: "$20 - $30", tiempo: "1 hr" }
+    ]
+  },
+  tarjetas: {
+    icon: "💻",
+    name: "Tarjetas Electrónicas",
+    desc: "Reparación nivel componente",
+    basePrice: "$25 - $150",
+    fallas: [
+      "Corto circuito en alimentación",
+      "Microcontrolador dañado",
+      "Pistas corroídas o oxidadas",
+      "Condensadores electrolíticos secos",
+      "Circuito integrado quemado",
+      "Conectores sueltos o rotos",
+      "EEPROM con datos corruptos",
+      "Reguladores de voltaje fallan"
+    ],
+    precios: [
+      { servicio: "Diagnóstico con osciloscopio", precio: "$15 - $25", tiempo: "45 min" },
+      { servicio: "Reemplazo de CI principal", precio: "$50 - $100", tiempo: "3-4 hrs" },
+      { servicio: "Reparación pista dañada", precio: "$25 - $40", tiempo: "1-2 hrs" },
+      { servicio: "Cambio condensadores", precio: "$20 - $35", tiempo: "1-2 hrs" },
+      { servicio: "Reprogramación EEPROM", precio: "$30 - $50", tiempo: "1.5 hrs" },
+      { servicio: "Reballing BGA", precio: "$80 - $150", tiempo: "4-5 hrs" }
+    ]
+  },
+  microondas: {
+    icon: "🔥",
+    name: "Microondas",
+    desc: "Hornos y placas",
+    basePrice: "$15 - $45",
+    fallas: [
+      "No calienta la comida",
+      "Plato no gira",
+      "Luces internas no funcionan",
+      "Botones no responden",
+      "Puerta no cierra bien",
+      "Chispas dentro del horno",
+      "Ruido extraño al funcionar",
+      "Display no muestra nada"
+    ],
+    precios: [
+      { servicio: "Cambio magnetrón", precio: "$30 - $45", tiempo: "1-2 hrs" },
+      { servicio: "Reparación teclado", precio: "$20 - $30", tiempo: "1-2 hrs" },
+      { servicio: "Cambio plato giratorio", precio: "$15 - $25", tiempo: "30 min" },
+      { servicio: "Ajuste cierre puerta", precio: "$15 - $20", tiempo: "30 min" },
+      { servicio: "Limpieza profunda", precio: "$15 - $20", tiempo: "1 hr" }
+    ]
+  },
+  ventiladores: {
+    icon: "🌀",
+    name: "Ventiladores",
+    desc: "De pie y pared",
+    basePrice: "$10 - $30",
+    fallas: [
+      "No gira o gira lento",
+      "Ruido de rodamientos",
+      "Velocidades no funcionan",
+      "Oscilación falla",
+      "No enciende",
+      "Vibración excesiva",
+      "Control remoto no responde",
+      "Luces indicadoras fallan"
+    ],
+    precios: [
+      { servicio: "Cambio capacitor", precio: "$10 - $15", tiempo: "30 min" },
+      { servicio: "Lubricación rodamientos", precio: "$10 - $15", tiempo: "45 min" },
+      { servicio: "Cambio bobinado", precio: "$20 - $30", tiempo: "1-2 hrs" },
+      { servicio: "Reparación control velocidad", precio: "$15 - $25", tiempo: "1 hr" },
+      { servicio: "Mantenimiento general", precio: "$12 - $18", tiempo: "1 hr" }
+    ]
+  },
+  licuadoras: {
+    icon: "🥤",
+    name: "Licuadoras",
+    desc: "Industrial y doméstica",
+    basePrice: "$10 - $35",
+    fallas: [
+      "Motor no arranca",
+      "Velocidades no cambian",
+      "Fuga por sello de vasija",
+      "Ruido excesivo al licuar",
+      "Vaso agrietado o roto",
+      "Cuchillas desafiladas",
+      "Sobrecalentamiento",
+      "Botones o perillas rotas"
+    ],
+    precios: [
+      { servicio: "Cambio carbones motor", precio: "$12 - $18", tiempo: "1 hr" },
+      { servicio: "Reparación bobinado", precio: "$25 - $35", tiempo: "2 hrs" },
+      { servicio: "Cambio sello de vasija", precio: "$10 - $15", tiempo: "30 min" },
+      { servicio: "Afilado/reemplazo cuchillas", precio: "$15 - $25", tiempo: "45 min" },
+      { servicio: "Cambio control velocidad", precio: "$15 - $20", tiempo: "1 hr" }
+    ]
+  },
+  ollas: {
+    icon: "🍲",
+    name: "Ollas Arroceras",
+    desc: "Eléctricas y a presión",
+    basePrice: "$15 - $40",
+    fallas: [
+      "No calienta la resistencia",
+      "Tapa no sella bien",
+      "Válvula de presión falla",
+      "Display no enciende",
+      "Botones no responden",
+      "Arroz se quema o queda crudo",
+      "Sensor de temperatura falla",
+      "Cable de alimentación dañado"
+    ],
+    precios: [
+      { servicio: "Cambio resistencia", precio: "$20 - $30", tiempo: "1-2 hrs" },
+      { servicio: "Reparación sensor temperatura", precio: "$15 - $25", tiempo: "1 hr" },
+      { servicio: "Cambio válvula presión", precio: "$15 - $20", tiempo: "45 min" },
+      { servicio: "Reparación tarjeta control", precio: "$25 - $40", tiempo: "2 hrs" },
+      { servicio: "Cambio cable alimentación", precio: "$10 - $15", tiempo: "30 min" }
+    ]
+  }
+};
+
+// Generar tarjetas de servicios dinámicamente
+function generarServicios() {
+  const grid = document.getElementById('serviceGrid');
+
+  Object.keys(serviciosDB).forEach(key => {
+    const servicio = serviciosDB[key];
+    const card = document.createElement('div');
+    card.className = 'service-card';
+    card.setAttribute('data-service', key);
+    card.onclick = () => mostrarInfo(key);
+
+    card.innerHTML = `
+      <span class="service-icon">${servicio.icon}</span>
+      <div class="service-name">${servicio.name}</div>
+      <div class="service-desc">${servicio.desc}</div>
+      <div style="margin-top: 8px; font-size: 12px; color: #1A73E8; font-weight: 600;">
+        ${servicio.basePrice}
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+// Mostrar información del servicio seleccionado
+function mostrarInfo(serviceKey) {
+  const servicio = serviciosDB[serviceKey];
+  const panel = document.getElementById('infoPanel');
+
+  // Actualizar contenido del panel
+  document.getElementById('panelIcon').textContent = servicio.icon;
+  document.getElementById('panelTitle').textContent = servicio.name;
+  document.getElementById('panelPrice').textContent = `Desde ${servicio.basePrice}`;
+
+  // Generar lista de fallas
+  const issuesList = document.getElementById('issuesList');
+  issuesList.innerHTML = servicio.fallas.map(falla => 
+    `<div class="issue-item">${falla}</div>`
+  ).join('');
+
+  // Generar tabla de precios
+  const priceTableBody = document.getElementById('priceTableBody');
+  priceTableBody.innerHTML = servicio.precios.map(item => `
+    <tr>
+      <td>${item.servicio}</td>
+      <td class="price-amount">${item.precio}</td>
+      <td>${item.tiempo}</td>
+    </tr>
+  `).join('');
+
+  // Mostrar panel y marcar tarjeta activa
+  panel.classList.add('active');
+
+  // Quitar clase active de todas las tarjetas
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.classList.remove('active');
+  });
+
+  // Agregar clase active a la tarjeta seleccionada
+  document.querySelector(`[data-service="${serviceKey}"]`).classList.add('active');
+
+  // Scroll suave al panel
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Cerrar panel de información
+function closePanel() {
+  const panel = document.getElementById('infoPanel');
+  panel.classList.remove('active');
+
+  // Quitar clase active de todas las tarjetas
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.classList.remove('active');
+  });
+}
+
+// Inicializar cuando carga la página
+document.addEventListener('DOMContentLoaded', generarServicios);
+</script>
+
+</body>
+</html>
